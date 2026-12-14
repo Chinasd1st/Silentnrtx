@@ -12,8 +12,8 @@ importers:
         specifier: ^7.1.9
         version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@fontsource-variable/google-sans-flex':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^5.3.5
+        version: 5.3.5
       '@fontsource-variable/noto-sans-sc':
         specifier: ^5.3.1
         version: 5.3.1
@@ -289,8 +289,8 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource-variable/google-sans-flex@5.3.2':
-    resolution: {integrity: sha512-y7k6vuO6ib6GdOns4Da7NungIK7W5PXblS+ObXyaHPcKNKNSmJrEFMzsMsIL2SINGjV3+knXzyGnyfcj4X44qw==}
+  '@fontsource-variable/google-sans-flex@5.3.5':
+    resolution: {integrity: sha512-M+OUgwQEUT/v24G9hBqaBH0VmGjCiKZA7ecv3lMoaVXf4QXk7fjoIPmkIdWyascy/mGNCGeyAm7zqoPdzcxPIg==}
 
   '@fontsource-variable/noto-sans-sc@5.3.1':
     resolution: {integrity: sha512-UB96JJ17HyD5ehEU7Em0hDdh7fvTMB4B4Hzmq5c4QaNwwSLqTrdM2S+coySeBqCkXwh0DxqXT0b0wMrmzorFpQ==}
@@ -863,10 +863,10 @@ packages:
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
   '@vercount/core@0.1.0':
-    resolution: {integrity: sha512-dQv5McZQoWbQm+a7in6BueOqENYKbW4qkiyprQcsCoS0Sa89Mmm64Hr6NziecgtIkZKYc3PmP4Lxb7bkqsBAZA==, tarball: https://registry.npmjs.org/@vercount/core/-/core-0.1.0.tgz}
+    resolution: {integrity: sha512-dQv5McZQoWbQm+a7in6BueOqENYKbW4qkiyprQcsCoS0Sa89Mmm64Hr6NziecgtIkZKYc3PmP4Lxb7bkqsBAZA==}
 
   '@vercount/react@0.1.4':
-    resolution: {integrity: sha512-vO/07Ge+UP/WWb8Ar52pd0QhHBDIpe6x2ZSkUbavG2LBIqhNKx8uT24SfEWcMkARNogWcsoZMtTPDNhF8VrseA==, tarball: https://registry.npmjs.org/@vercount/react/-/react-0.1.4.tgz}
+    resolution: {integrity: sha512-vO/07Ge+UP/WWb8Ar52pd0QhHBDIpe6x2ZSkUbavG2LBIqhNKx8uT24SfEWcMkARNogWcsoZMtTPDNhF8VrseA==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -1879,7 +1879,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/google-sans-flex@5.3.2': {}
+  '@fontsource-variable/google-sans-flex@5.3.5': {}
 
   '@fontsource-variable/noto-sans-sc@5.3.1': {}
 
