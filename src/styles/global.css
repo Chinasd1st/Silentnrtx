@@ -373,11 +373,7 @@
     letter-spacing: -0.035em;
     font-weight: 650;
   }
-  .hero-name .ch {
-    display: inline-block;
-    transition: font-weight 600ms var(--ease-spring), translate 600ms var(--ease-spring);
-  }
-  .hero-name .ch:hover { font-weight: 900; translate: 0 -0.05em; }
+  .hero-name .ch { display: inline-block; }
 
   .hero-art { position: relative; aspect-ratio: 1; width: min(100%, 27rem); }
   .hero-art .avatar {
