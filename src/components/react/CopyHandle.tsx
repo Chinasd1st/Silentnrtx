@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { MdCheck, MdContentCopy } from "react-icons/md";
 
 interface Props {
@@ -25,37 +24,36 @@ async function writeClipboard(text: string) {
   }
 }
 
+/* Inline confirmation: the button flips to a tick for a moment, while a
+   visually hidden live region announces the copied value to screen readers.
+   No visual toast — per UX guidance, a small copy action is confirmed in place. */
+const HOLD_MS = 1600;
+
 export default function CopyHandle({ value, label, copiedText }: Props) {
   const [done, setDone] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => window.clearTimeout(timer.current);
-  }, []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = async () => {
     await writeClipboard(value);
     setDone(true);
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setDone(false), 2400);
+    timer.current = window.setTimeout(() => setDone(false), HOLD_MS);
   };
-
-  // The snackbar is portaled to <body>: the card rotates on hover, and a transformed
-  // ancestor would otherwise trap a position:fixed element inside the card.
-  const snackbar = (
-    <div role="status" aria-live="polite" className="snackbar" data-open={done || undefined}>
-      {done ? copiedText.replace("{value}", value) : ""}
-    </div>
-  );
 
   return (
     <>
       <button type="button" className="icon-btn state" onClick={copy} aria-label={label} title={label}>
-        {done ? <MdCheck aria-hidden="true" size={22} /> : <MdContentCopy aria-hidden="true" size={20} />}
+        {done ? (
+          <MdCheck className="copy-tick" aria-hidden="true" size={22} />
+        ) : (
+          <MdContentCopy aria-hidden="true" size={20} />
+        )}
       </button>
-      {mounted && createPortal(snackbar, document.body)}
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {done ? copiedText.replace("{value}", value) : ""}
+      </span>
     </>
   );
 }

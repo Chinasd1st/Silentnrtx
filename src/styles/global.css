@@ -643,31 +643,7 @@
   .contact-card .icon-btn { color: inherit; }
   .contact-handle { font-weight: 700; }
 
-  /* Snackbar */
-  .snackbar {
-    position: fixed;
-    left: 50%;
-    bottom: max(1.5rem, env(safe-area-inset-bottom));
-    z-index: 60;
-    min-height: 3rem;
-    width: max-content;
-    max-width: calc(100vw - 2rem);
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    padding: 0.875rem 1.125rem;
-    border-radius: 14px;
-    background: var(--md-inverse-surface);
-    color: var(--md-inverse-on-surface);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
-    translate: -50% 1rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms var(--ease-soft), translate 400ms var(--ease-spring-fast);
-  }
-  .snackbar[data-open] { opacity: 1; translate: -50% 0; }
+  .copy-tick { animation: copy-pop 240ms var(--ease-spring-fast) both; }
 
   /* Footer visit counters */
   .visits { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; }
@@ -696,6 +672,9 @@
 }
 @keyframes lb-in {
   from { opacity: 0; scale: 0.97; }
+}
+@keyframes copy-pop {
+  from { opacity: 0; scale: 0.6; rotate: -20deg; }
 }
 .drop {
   animation: drop-in 620ms var(--ease-emphasized) both;
