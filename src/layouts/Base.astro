@@ -134,6 +134,9 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       so already-loaded fonts never drop back to the fallback face.
     -->
     <ClientRouter fallback="swap" />
+    <script>
+      import "../scripts/smooth-scroll";
+    </script>
 
     <script is:inline>
       (() => {

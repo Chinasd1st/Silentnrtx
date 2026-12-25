@@ -136,7 +136,10 @@
     font-variant-numeric: tabular-nums;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
+  /* Lenis drives the scrolling itself; native smooth would fight its per-frame scrollTo */
+  html.lenis { scroll-behavior: auto; }
   /* CJK reads better a touch looser */
   :lang(zh) { line-height: 1.75; }
   :lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }
