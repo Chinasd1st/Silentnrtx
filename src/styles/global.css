@@ -39,6 +39,8 @@
   --md-outline-variant: oklch(0.86 0.008 var(--md-hue-surface));
   --md-inverse-surface: oklch(0.18 0.01 var(--md-hue-surface));
   --md-inverse-on-surface: oklch(0.93 0.005 var(--md-hue));
+  --md-scrollbar-thumb: oklch(0.78 0.02 var(--md-hue-surface));
+  --md-scrollbar-thumb-hover: oklch(0.58 0.09 var(--md-hue));
   --paper-grain: oklch(0.15 0.01 var(--md-hue) / 0.07);
 }
 
@@ -69,6 +71,8 @@
   --md-outline-variant: oklch(0.22 0.01 var(--md-hue-surface));
   --md-inverse-surface: oklch(0.92 0.005 var(--md-hue));
   --md-inverse-on-surface: oklch(0.12 0.008 var(--md-hue-surface));
+  --md-scrollbar-thumb: oklch(0.32 0.012 var(--md-hue-surface));
+  --md-scrollbar-thumb-hover: oklch(0.62 0.11 var(--md-hue));
   --paper-grain: oklch(0.92 0.005 var(--md-hue) / 0.045);
 }
 
@@ -145,6 +149,37 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  /* Custom scrollbars, themed through the palette above.
+     Chromium/Safari use ::-webkit-scrollbar; Firefox gets the standard properties
+     only, because setting scrollbar-color/-width in Chromium opts out of the
+     ::-webkit-scrollbar styling entirely. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--md-scrollbar-thumb) transparent;
+    }
+  }
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--md-scrollbar-thumb);
+      background-clip: padding-box;
+      border: 3px solid transparent;
+      border-radius: 9999px;
+      transition: background-color 200ms var(--ease-soft);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--md-scrollbar-thumb-hover);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: var(--md-primary);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-corner { background: transparent; }
   }
 }
 
