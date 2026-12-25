@@ -21,8 +21,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.5(jiti@2.7.0)(yaml@2.9.1))
       '@vercount/react':
-        specifier: ^0.1.4
-        version: 0.1.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.2.0
+        version: 0.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       astro:
         specifier: ^7.5.3
         version: 7.5.3(jiti@2.7.0)(yaml@2.9.1)
@@ -912,11 +912,11 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@vercount/core@0.1.0':
-    resolution: {integrity: sha512-dQv5McZQoWbQm+a7in6BueOqENYKbW4qkiyprQcsCoS0Sa89Mmm64Hr6NziecgtIkZKYc3PmP4Lxb7bkqsBAZA==}
+  '@vercount/core@0.2.0':
+    resolution: {integrity: sha512-gqGPca98h2DDRL+V/w+2OdbpJsancN8Z0nGs0AfpqBf5p5Tvmh5TJewGguA4bWj7KjsgC0GO7PEPm9jQEKwgEA==}
 
-  '@vercount/react@0.1.4':
-    resolution: {integrity: sha512-vO/07Ge+UP/WWb8Ar52pd0QhHBDIpe6x2ZSkUbavG2LBIqhNKx8uT24SfEWcMkARNogWcsoZMtTPDNhF8VrseA==}
+  '@vercount/react@0.2.0':
+    resolution: {integrity: sha512-cRLFd6DpSPMEOaoD9gCvQP5bWE3WgxxUnK3pTT3WZcVuZHcnn2/cUEvvGjepqJcQT5b6XGZHNs9+h5RJ46g/uQ==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -2404,11 +2404,11 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vercount/core@0.1.0': {}
+  '@vercount/core@0.2.0': {}
 
-  '@vercount/react@0.1.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@vercount/react@0.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@vercount/core': 0.1.0
+      '@vercount/core': 0.2.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
