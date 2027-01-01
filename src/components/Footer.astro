@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 <footer class="mt-16 md:mt-32">
   <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-dashed border-outline py-8 text-on-surface-variant type-body-m page-x">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <p lang="en">© {year} Silentnrtx</p>
+      <p lang="en">© <span data-current-year>{year}</span> Silentnrtx</p>
       <VisitCounter client:idle locale={lang === "zh" ? "zh-CN" : "en"} labels={u.footer.visits} />
     </div>
     <p class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -29,3 +29,16 @@ const year = new Date().getFullYear();
     </p>
   </div>
 </footer>
+
+<script>
+  // The year is baked at build time; refresh it in the browser so a cached or
+  // long-lived deployment still rolls over on New Year's Day without a rebuild.
+  const setCurrentYear = () => {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll("[data-current-year]").forEach((el) => {
+      el.textContent = year;
+    });
+  };
+  setCurrentYear();
+  document.addEventListener("astro:page-load", setCurrentYear);
+</script>
